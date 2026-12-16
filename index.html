@@ -195,10 +195,39 @@
     .k-tinggi{grid-area:1/1/11/2} .k-besar{grid-area:11/1/19/2} .k-lebar{grid-area:19/1/25/2}
     .k-besar em{margin-top:auto}
   }
+  /* e-Book, Game, Jasa = gaya beranda */
+  #atas{background:#06101eb3}
+  #ebook,#game{display:flex;overflow-y:auto}
+  .papan{width:min(calc(100% - 24px),860px);margin:auto;padding:14px;border-radius:30px;background:#06101e8c;border:1px solid #ffffff1f;backdrop-filter:blur(10px);box-shadow:0 30px 70px #0008}
+  .ubin.satu{width:100%;height:min(380px,62svh);margin:0}
+  .satu .buku-img{max-width:48%}
+  #daftarJasa{width:100%} #jasa .papan{margin:0 auto} #jasa>.isi-bawah{min-height:100%;justify-content:center;width:100%;padding-bottom:90px}
+  #detailJasa,#balikJasa{background:#06101ecc;border:1px solid #ffffff1f;backdrop-filter:blur(12px)}
+  #detailJasa{padding:18px;border-radius:26px}
+  #ebook,#game{padding-bottom:76px}
+  @media(max-width:600px){.ubin.satu{flex-direction:column;height:auto;gap:14px}.satu .buku-img{max-width:100%;width:62%;height:auto;align-self:center}.satu .teks{flex:none}.satu em{margin-top:8px!important}.satu .layar{width:100%;aspect-ratio:16/10}}
+  /* atur waktu */
+  #waktu{position:fixed;left:68px;bottom:14px;z-index:20;width:46px;height:46px;padding:0;background:#04101cb3;color:#eef0f5;font-size:18px}
+  #panelWaktu{position:fixed;left:14px;bottom:68px;z-index:21;width:min(330px,calc(100vw - 28px));padding:14px;border-radius:20px;background:#06101ef2;border:1px solid #ffffff26;box-shadow:0 20px 50px #000a;display:flex;flex-direction:column;gap:10px;text-align:center}
+  #panelWaktu input{width:100%;padding:0;accent-color:#ffc27a;background:none;border:0}
+  #panelWaktu div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} #panelWaktu div button{padding:5px 11px;font-size:12.5px}
+  #panelWaktu div button.on{background:#ffc27a;color:#07080b}
+  /* kartu dibikin bening biar matahari & lautnya keliatan */
+  .bento,.papan{background:#06101e4d;backdrop-filter:none}
+  .bento .ubin,.papan .ubin{background:#04101c59;backdrop-filter:blur(2px)}
+  .bento button.ubin:hover,.papan button.ubin:hover{background:#14283f80}
+  @media(max-width:760px){.produk{grid-template-columns:minmax(0,1fr)} .produk>*{min-width:0} .kecil{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+<canvas id="ombak" aria-hidden="true"></canvas>
 <nav id="atas"></nav>
+<button id="waktu" class="hidden" aria-label="Atur waktu">🕒</button>
+<div id="panelWaktu" class="hidden">
+  <b id="jamTeks"></b>
+  <input id="geserJam" type="range" min="0" max="24" step="0.25" aria-label="Atur jam">
+  <div><button data-jam="">Sekarang</button><button data-jam="6.25">Pagi</button><button data-jam="12">Siang</button><button data-jam="17.75">Senja</button><button data-jam="21">Malam</button></div>
+</div>
 <button class="kopi-btn" data-kopi aria-label="Buy me a coffee"><i>☕</i><span>Buy me a coffee</span></button>
 <dialog id="kopi"><h3>☕ Buy me a coffee</h3><p class="ajak">Ilmunya gratis, semangatnya yang perlu diisi ulang.<br>Satu kopi dari kamu = satu karya baru dari aku.</p>
 <ul class="paket"><li>☕ <b>5 ribu</b><span>melek lagi</span></li><li>🚀 <b>10 ribu</b><span>ngebut bikin e-Book</span></li><li>👑 <b>25 ribu+</b><span>Donatur kesayangan ku</span></li></ul>
@@ -207,7 +236,6 @@
 <button id="keluarPorto" class="hidden">← Keluar</button>
 <svg width="0" height="0" style="position:absolute"><symbol id="fh" viewBox="0 0 1500 1500"><polygon points="567,314 686,433 370,750 497,877 623,750 750,877 623,1003 869,1249 743,1375 124,757"/><polygon points="933,1185 814,1066 1130,750 1003,623 877,750 750,623 877,497 630,251 757,125 1376,743"/></symbol></svg>
 <main id="beranda">
-  <canvas id="ombak" aria-hidden="true"></canvas>
   <div id="geser">
     <div class="bento">
       <button class="ubin k-tinggi" data-main="catur"><span class="isi"><img src="ebook/sampul-catur.jpg" alt="" draggable="false"><u>↗</u></span><span class="batang"><span><small>Game</small><b>Catur.io</b></span><em>Main</em></span></button>
@@ -217,13 +245,10 @@
   </div>
   <div id="nav-geser"><button data-arah="-1" aria-label="Sebelumnya">‹</button><span><i></i></span><button data-arah="1" aria-label="Berikutnya">›</button></div>
 </main>
-<section id="ebook" class="daftar hidden"><div class="isi-bawah"><h3>e-Book</h3><p>Semua gratis, tinggal baca.</p><div class="rak" data-rak></div></div></section>
-<section id="game" class="daftar hidden"><div class="isi-bawah"><h3>Game</h3><div class="rak" data-game></div></div></section>
+<section id="ebook" class="daftar hidden"><div class="papan"><button class="ubin k-besar satu " data-baca><span class="teks"><small>e-Book</small><b>4 Pilar Jago AI</b><i>Model, Prompt, Skills, dan MCP. Gratis.</i><em>Baca</em></span><img class="buku-img" src="ebook/sampul.jpg" alt="" draggable="false"></button></div></section>
+<section id="game" class="daftar hidden"><div class="papan"><button class="ubin k-besar satu " data-main="catur"><span class="teks"><small>Game</small><b>Catur.io</b><i>Catur klasik lawan komputer. Santai aja.</i><em>Main</em></span><img class="buku-img" src="ebook/sampul-catur.jpg" alt="" draggable="false"></button></div></section>
 <section id="jasa" class="daftar hidden"><div class="isi-bawah">
-  <div id="daftarJasa">
-    <h3>Jasa</h3>
-    <div class="rak"><div class="buku"><div class="sampul"><img src="ebook/sampul-jasa.jpg" alt="Sampul Web Portofolio" draggable="false"></div><b>Web Portofolio</b><button id="bukaPorto">Liat detail</button></div></div>
-  </div>
+  <div id="daftarJasa"><div class="papan"><button class="ubin k-besar satu lanskap" id="bukaPorto"><span class="teks"><small>Jasa</small><b>Web Portofolio</b><i>Semua karya kamu dalam satu link.</i><em>Liat detail</em></span><span class="layar"><img src="media/contoh.jpg" alt="" draggable="false"></span></button></div></div>
   <button id="balikJasa" class="hidden">← Semua jasa</button>
   <div class="produk hidden" id="detailJasa">
     <div class="pratinjau">
@@ -308,9 +333,11 @@ function ke(nama){
   $("#keluarPorto").classList.toggle("hidden", !diPorto);
   diPorto ? (penuh(), siapSuara()) : kecil();
   sambut(diPorto);
-  senja.di(id === "beranda");
+  senja.di(["beranda","ebook","game","jasa"].includes(id));
   if (id !== "jasa") $("#vidBesar").pause();
   $(".kopi-btn").classList.toggle("hidden", !["beranda","ebook","game","jasa"].includes(id));
+  const laut = ["beranda","ebook","game","jasa"].includes(id);
+  $("#ombak").classList.toggle("hidden", !laut); $("#waktu").classList.toggle("hidden", !laut); if (!laut) $("#panelWaktu").classList.add("hidden");
   tombol.forEach(t => t.classList.toggle("aktif", t.textContent === (nama === "Main" ? "Game" : nama === "Baca" ? "e-Book" : nama)));
   if (id === "kunci") $("#sandi").focus();
 }
@@ -385,26 +412,51 @@ function suaraIntro(ac){
   nada(523, 2.3, .8, .12); nada(659, 2.36, .8, .1); nada(784, 2.42, .9, .1);   // judul
 }
 addEventListener("message", e => { if (e.data === "intro-selesai") setTimeout(diamIntro, 700); });
-// laut senja: digambar langsung di kartu grafis (WebGL); kalau ga bisa, tinggal warna latarnya
+// jam langit: ikut jam perangkat, atau diatur sendiri lewat tombol 🕒
+let jamAtur = localStorage.getItem("jam-langit");
+const jamDipakai = () => { if (jamAtur !== null && jamAtur !== "") return +jamAtur; const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
+function tampilJam(){
+  const j = jamDipakai(), m = Math.round(j * 60) % 1440, atur = jamAtur !== null && jamAtur !== "";
+  $("#jamTeks").textContent = `${String(m / 60 | 0).padStart(2, "0")}:${String(m % 60).padStart(2, "0")} · ${atur ? "diatur" : "waktu sekarang"}`;
+  $("#geserJam").value = j;
+  document.querySelectorAll("[data-jam]").forEach(b => b.classList.toggle("on", atur ? b.dataset.jam === String(+jamAtur) : b.dataset.jam === ""));
+}
+function setJam(v){ jamAtur = v; v === "" ? localStorage.removeItem("jam-langit") : localStorage.setItem("jam-langit", v); tampilJam(); dispatchEvent(new Event("jam-ganti")); }
+$("#waktu").onclick = () => { $("#panelWaktu").classList.toggle("hidden"); tampilJam(); };
+$("#geserJam").oninput = e => setJam(e.target.value);
+document.querySelectorAll("[data-jam]").forEach(b => b.onclick = () => setJam(b.dataset.jam));
+// laut: digambar langsung di kartu grafis (WebGL); kalau ga bisa, tinggal warna latarnya
 (function laut(){
   const c = $("#ombak"), gl = c.getContext("webgl", {antialias:false, powerPreference:"low-power"}); if (!gl) return c.remove();
-  const F = `precision highp float; uniform vec2 R; uniform float T,H;
+  const F = `precision highp float; uniform vec2 R; uniform float T,H,J;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
   float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+  // E = tinggi matahari (-1..1), dipakai buat nentuin warna
+  float E,SIANG,MALAM,ADA; vec3 BAWAH,TENGAH,ATAS,WSURYA;
+  void suasana(){
+    E=sin(3.14159265*(J-6.)/12.); SIANG=smoothstep(.12,.62,E); MALAM=smoothstep(.0,-.3,E); ADA=smoothstep(-.12,.0,E);
+    float fajar=step(J,12.);
+    BAWAH=mix(mix(mix(vec3(.98,.60,.30),vec3(.98,.66,.55),fajar),vec3(.68,.83,.95),SIANG),vec3(.05,.09,.18),MALAM);
+    TENGAH=mix(mix(mix(vec3(.55,.24,.34),vec3(.55,.40,.56),fajar),vec3(.40,.64,.91),SIANG),vec3(.02,.045,.11),MALAM);
+    ATAS=mix(mix(vec3(.03,.07,.17),vec3(.13,.37,.74),SIANG),vec3(.004,.010,.032),MALAM);
+    WSURYA=mix(vec3(1.,.90,.66),vec3(1.,.99,.94),SIANG);
+  }
   vec3 langit(vec2 d,vec2 m){
     float y=max(d.y,0.);
-    vec3 c=mix(vec3(.98,.60,.30),vec3(.72,.30,.30),smoothstep(0.,.09,y));
-    c=mix(c,vec3(.22,.17,.38),smoothstep(.07,.26,y)); c=mix(c,vec3(.03,.07,.17),smoothstep(.22,.60,y));
+    vec3 c=mix(BAWAH,TENGAH,smoothstep(0.,.20,y)); c=mix(c,ATAS,smoothstep(.14,.60,y));
     float r=length(d-m);
-    c+=vec3(1.,.55,.25)*.45*exp(-r*7.); c=mix(c,vec3(1.,.90,.66),smoothstep(.052,.046,r));
+    c+=mix(vec3(1.,.55,.25),vec3(1.,.95,.82),SIANG)*.45*exp(-r*7.)*ADA; c=mix(c,WSURYA,smoothstep(.052,.046,r)*ADA);
+    c+=vec3(.9,.93,1.)*step(.9965,h(floor(d*190.)))*(.55+.45*sin(T*1.5+h(floor(d*190.))*900.))*MALAM*smoothstep(.02,.12,y);
     float a=smoothstep(.48,.80,fbm(vec2(d.x*2.4+T*.008,y*13.)))*smoothstep(.0,.05,y)*smoothstep(.42,.12,y);
-    return mix(c,mix(vec3(.30,.14,.22),vec3(1.,.55,.34),exp(-r*3.)),a*.75);
+    vec3 awan=mix(mix(mix(vec3(.30,.14,.22),vec3(1.,.55,.34),exp(-r*3.)),vec3(.94,.96,.99),SIANG),vec3(.05,.07,.13),MALAM);
+    return mix(c,awan,a*.75);
   }
   float tinggi(vec2 p){return fbm(p*.55+vec2(0.,T*.22))*.9+fbm(p*1.7-vec2(T*.18,T*.3))*.35;}
   void main(){
     vec2 uv=vec2((gl_FragCoord.x-.5*R.x)/R.y, gl_FragCoord.y/R.y-H);
-    vec2 m=vec2(min(.40,.28*R.x/R.y),.014);
+    suasana();
+    vec2 m=vec2((J-12.)/6.*min(.44,.30*R.x/R.y),E*.40);
     vec3 c;
     if(uv.y>0.) c=langit(uv,m);
     else{
@@ -413,10 +465,10 @@ addEventListener("message", e => { if (e.data === "intro-selesai") setTimeout(di
       vec3 N=normalize(vec3((k-tinggi(p+vec2(e,0.)))/e*.22*redam,1.,(k-tinggi(p+vec2(0.,e)))/e*.22*redam));
       vec3 V=normalize(vec3(uv.x,uv.y,1.)), r=reflect(V,N); r.y=abs(r.y);
       float fr=.12+.88*pow(1.-max(dot(-V,N),0.),4.);
-      c=mix(vec3(.01,.06,.10),langit(vec2(r.x/max(r.z,.2),r.y),m),fr);
-      float jalur=exp(-pow((uv.x-m.x)/(.025-uv.y*.35),2.));
-      c+=vec3(1.,.66,.34)*jalur*smoothstep(.50,.85,n(p*vec2(5.,9.)+vec2(T*.7,-T*1.3)))*.75;
-      c=mix(c,vec3(.80,.42,.30),smoothstep(-.035,0.,uv.y));
+      c=mix(mix(mix(vec3(.012,.06,.10),vec3(.01,.19,.30),SIANG),vec3(.003,.015,.035),MALAM),langit(vec2(r.x/max(r.z,.2),r.y),m),fr);
+      float jalur=ADA*(1.-.6*SIANG)*exp(-pow((uv.x-m.x)/(.025-uv.y*.35),2.));
+      c+=mix(vec3(1.,.66,.34),vec3(1.,.97,.9),SIANG)*jalur*smoothstep(.50,.85,n(p*vec2(5.,9.)+vec2(T*.7,-T*1.3)))*.75;
+      c=mix(c,BAWAH*.82,smoothstep(-.035,0.,uv.y));
     }
     c*=1.-.35*smoothstep(.2,-1.2,uv.x)*step(0.,uv.y);
     gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.);
@@ -426,15 +478,16 @@ addEventListener("message", e => { if (e.data === "intro-selesai") setTimeout(di
   gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return c.remove();
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const R = gl.getUniformLocation(pr, "R"), T = gl.getUniformLocation(pr, "T"), H = gl.getUniformLocation(pr, "H");
+  const R = gl.getUniformLocation(pr, "R"), T = gl.getUniformLocation(pr, "T"), H = gl.getUniformLocation(pr, "H"), J = gl.getUniformLocation(pr, "J");
   const diam = matchMedia("(prefers-reduced-motion: reduce)").matches; let akhir = 0;
+  addEventListener("jam-ganti", () => akhir = 0);
   (function gambar(t){
     requestAnimationFrame(gambar);
     if (!c.clientWidth || t - akhir < 33 || (diam && akhir)) return;   // tersembunyi = ga digambar
     akhir = t; const k = Math.min(1, 900 / c.clientWidth), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k);
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
     // cakrawala: di laptop pas tengah, di HP ditaruh di bawah tulisan
-    gl.uniform2f(R, w, h); gl.uniform1f(T, t / 1000); gl.uniform1f(H, c.clientWidth > 760 ? .46 : .52); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform2f(R, w, h); gl.uniform1f(T, t / 1000); gl.uniform1f(J, jamDipakai()); gl.uniform1f(H, c.clientWidth > 760 ? .46 : .52); gl.drawArrays(gl.TRIANGLES, 0, 3);
   })(100);
 })();
 // papan produk digeser bebas ke samping: sentuh, tarik mouse, roda, tombol, atau panah keyboard

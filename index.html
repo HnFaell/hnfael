@@ -123,6 +123,78 @@
   .kopi-btn span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .45s ease,opacity .3s,margin .45s}
   .kopi-btn.bicara span,.kopi-btn:hover span,.kopi-btn:focus-visible span{max-width:170px;opacity:1;margin-left:8px}
   .daftar,#beranda{padding-bottom:0} .isi-bawah{padding-bottom:28px}
+  /* ===== BERANDA LAUT SENJA + BENTO GESER SAMPING ===== */
+  #atas{align-self:center;max-width:calc(100% - 16px);margin:8px auto;padding:5px;border:1px solid #ffffff1f;border-radius:999px;background:#ffffff0d;flex:none}
+  body{background:linear-gradient(#0d1b3a 0,#c2603f 46%,#f2a65a 50%,#0b2a3d 51%,#04101c) fixed} body{background-color:#07080b}
+  #beranda{display:flex;flex-direction:column;overflow:hidden}
+  #ombak{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+  #geser{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;container-type:size;cursor:grab}
+  #geser.tarik{cursor:grabbing} #geser.tarik .ubin{pointer-events:none}
+  .bento{--w:min(100cqw - 40px,1120px);--u:calc((var(--w) - 54px) / 4);flex:none;margin:auto calc((100cqw - var(--w)) / 2);display:grid;gap:12px;height:min(100cqh - 16px,580px);padding:14px;border-radius:30px;background:#06101e8c;border:1px solid #ffffff1f;backdrop-filter:blur(10px);box-shadow:0 30px 70px #0008;
+    grid-template-columns:calc(var(--u) * 1.5) calc(var(--u) * 1.5) var(--u) calc(var(--u) * 1.5) var(--u) calc(var(--u) * 1.5);grid-template-rows:repeat(24,minmax(0,1fr));column-gap:12px;row-gap:0}
+  .k-tinggi{grid-area:1/1/25/2} .k-besar{grid-area:1/2/16/3} .k-lebar{grid-area:16/2/25/3;margin-top:12px} .k-1{grid-area:1/3/9/4} .k-2{grid-area:9/3/17/4;margin-top:12px} .k-3{grid-area:17/3/25/4;margin-top:12px}
+  .g2.k-tinggi{grid-area:1/4/25/5} .g2.k-besar{grid-area:1/5/16/6} .g2.k-lebar{grid-area:16/5/25/6} .g2.k-1{grid-area:1/6/9/7} .g2.k-2{grid-area:9/6/17/7} .g2.k-3{grid-area:17/6/25/7}
+  /* kotak kosong: ukurannya sengaja acak */
+  .kosong{flex-direction:column;justify-content:space-between}
+  .e4{grid-area:1/3/13/4} .e5{grid-area:13/3/18/4} .e6{grid-area:18/3/25/4}
+  .e7{grid-area:1/4/10/6} .e8{grid-area:10/4/25/5} .e9{grid-area:10/5/18/6} .e10{grid-area:18/5/25/6} .e11{grid-area:1/6/17/7} .e12{grid-area:17/6/25/7}
+  .e5,.e6,.e8,.e9,.e10,.e12{margin-top:12px}
+  .e5{flex-direction:row;align-items:center} .e5 small{display:none}
+  .ubin{position:relative;overflow:hidden;min-width:0;min-height:0;display:flex;padding:16px;border-radius:22px;border:1px solid #ffffff1c;background:#ffffff12;text-align:left;animation:apung .6s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .25s,background .25s}
+  .ubin:nth-child(2){animation-delay:.07s}.ubin:nth-child(3){animation-delay:.14s}.ubin:nth-child(4){animation-delay:.21s}.ubin:nth-child(5){animation-delay:.28s}.ubin:nth-child(6){animation-delay:.35s}
+  button.ubin:hover{color:inherit;background:#ffffff22;transform:translateY(-4px)}
+  .ubin small{align-self:flex-start;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ffc27a;border:1px solid #ffc27a80;border-radius:99px;padding:2px 10px}
+  .ubin b{font-size:17px} .ubin i{font-style:normal;font-size:13px;color:#c3cbd8}
+  .ubin em{font-style:normal;font-size:13px;font-weight:600;background:#eef0f5;color:#07080b;border-radius:99px;padding:7px 18px;white-space:nowrap}
+  .ubin u{text-decoration:none;position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#eef0f5;color:#07080b;display:grid;place-items:center;box-shadow:0 4px 14px #0008}
+  .ubin span{display:flex;min-width:0;min-height:0} .ubin .teks,.batang>span{flex-direction:column;gap:6px}
+  .k-tinggi{flex-direction:column;gap:12px;padding:12px}
+  .k-tinggi .isi{flex:1;position:relative;border-radius:18px;overflow:hidden;background:#0a0b0e;justify-content:center;align-items:center}
+  .isi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .batang{align-items:center;justify-content:space-between;gap:10px;background:#ffffff14;border-radius:99px;padding:10px 10px 10px 22px}
+  .k-besar{align-items:stretch;justify-content:space-between;gap:16px;padding:22px}
+  .k-besar .teks{flex:1} .k-besar b{font-size:clamp(20px,2.6vw,30px);line-height:1.15} .k-besar em{margin-top:auto;align-self:flex-start}
+  .buku-img{height:100%;aspect-ratio:12/17;object-fit:cover;border-radius:12px;box-shadow:0 14px 30px #000a;max-width:52%}
+  .k-lebar{gap:12px;padding:14px} .k-lebar .teks{flex:1}
+  .layar{width:52%;position:relative;border-radius:16px;overflow:hidden;background:#ffffff14}
+  .layar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%} .layar em{position:absolute;right:8px;bottom:8px;background:#07080b;color:#eef0f5}
+  .k-1,.k-2,.k-3{flex-direction:column;justify-content:space-between;padding:14px}
+  .ubin.kosong{border-style:dashed} .ubin.kosong u{background:#ffffff1f;color:#ffffffb3;box-shadow:none}
+  .kosong.k-tinggi .isi{background:#ffffff0d} .kosong.k-tinggi .isi u{position:static}
+  o{display:block;background:#ffffff26}
+  .bulat{gap:6px} .bulat o{width:18px;height:18px;border-radius:50%}
+  .garis{height:12px;border-radius:9px;background:#ffffff26}
+  .kipas{position:absolute!important;right:0;bottom:0;width:80px;height:56px} .kipas o{position:absolute;bottom:-6px;width:40px;height:52px;border-radius:10px;rotate:-12deg} .kipas o:nth-child(2){left:18px} .kipas o:nth-child(3){left:36px;background:#ffffff52}
+  @keyframes apung{from{opacity:0;translate:0 40px}}
+  #nav-geser{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;height:72px}
+  #nav-geser button{width:36px;height:36px;padding:0;background:#04101c99;font-size:20px;line-height:1}
+  #nav-geser span{width:110px;height:5px;border-radius:9px;background:#ffffff40;overflow:hidden} #nav-geser i{display:block;height:100%;border-radius:9px;background:#eef0f5}
+  #suara{position:fixed;left:14px;bottom:14px;z-index:20;width:46px;height:46px;padding:0;background:#04101cb3;color:#eef0f5;font-size:18px}
+  @media(max-width:760px){
+    .bento{--w:calc(100cqw - 20px);--u:calc((var(--w) - 28px) / 2);--r:calc((min(100cqh - 8px,720px) - 18px) / 24);width:var(--w);--u:calc((var(--w) - 32px) / 2);height:auto;margin:4px auto 76px;padding:9px;border-radius:24px;grid-template-columns:repeat(2,var(--u));grid-template-rows:repeat(24,minmax(0,1fr));column-gap:8px}
+    .k-tinggi{grid-area:1/1/10/2} .k-1{grid-area:1/2/4/3} .k-2{grid-area:4/2/7/3;margin-top:8px} .k-3{grid-area:7/2/10/3;margin-top:8px}
+    .k-besar{grid-area:10/1/19/3;margin-top:8px} .k-lebar{grid-area:19/1/25/3;margin-top:8px}
+    .g2.k-tinggi{grid-area:1/3/10/4} .g2.k-1{grid-area:1/4/4/5} .g2.k-2{grid-area:4/4/7/5} .g2.k-3{grid-area:7/4/10/5} .g2.k-besar{grid-area:10/3/19/5} .g2.k-lebar{grid-area:19/3/25/5}
+    .e4{grid-area:1/2/5/3} .e5{grid-area:5/2/7/3} .e6{grid-area:7/2/10/3}
+    .e7{grid-area:25/1/31/3} .e8{grid-area:31/1/43/2} .e9{grid-area:31/2/37/3} .e10{grid-area:37/2/43/3} .e11{grid-area:43/1/49/2} .e12{grid-area:43/2/49/3}
+    .e5,.e6,.e7,.e8,.e9,.e10,.e11,.e12{margin-top:8px} .e4{margin-top:0}
+    /* di HP: digulir ke bawah, lautnya tetap diam */
+    #geser{display:block;overflow-x:hidden;overflow-y:auto;cursor:auto;overscroll-behavior:contain}
+    .bento{grid-template-rows:repeat(48,var(--r))} #nav-geser{display:none}
+    .kosong{padding:8px 10px;justify-content:center} .kosong small,.kosong .bulat,.kosong .garis{display:none} .kosong u{top:8px;right:8px;width:24px;height:24px}
+    .ubin{border-radius:16px} .ubin b{font-size:14px} .ubin i{font-size:11.5px} .ubin small{font-size:9px}
+    .k-besar{padding:14px} .k-besar b{font-size:21px} .k-tinggi{padding:8px;gap:8px} .k-tinggi .batang{padding:6px 6px 6px 12px} .k-tinggi .batang small{display:none} .k-tinggi .isi u{display:none} .ubin em{padding:5px 12px;font-size:12px}
+    .k-1,.k-2,.k-3{padding:8px 10px;justify-content:center} .k-1 .bulat,.k-2 .garis,.kipas{display:none!important} .k-1 small,.k-2 small,.k-3 small{display:none} .k-1 u,.k-2 u,.k-3 u{top:50%;translate:0 -50%;width:24px;height:24px}
+  }
+  @media(prefers-reduced-motion:reduce){.ubin{animation:none}}
+  /* baru 3 produk: kotak kosong disimpan di template-v8-12-kotak.html, pasang lagi kalau produknya nambah */
+  .bento{width:var(--w);margin:auto;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  #nav-geser{visibility:hidden}
+  @media(max-width:760px){
+    .bento{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(24,minmax(0,1fr));height:max(560px,100cqh - 80px);margin:4px auto 76px}
+    .k-tinggi{grid-area:1/1/11/2} .k-besar{grid-area:11/1/19/2} .k-lebar{grid-area:19/1/25/2}
+    .k-besar em{margin-top:auto}
+  }
 </style>
 </head>
 <body>
@@ -131,21 +203,19 @@
 <dialog id="kopi"><h3>☕ Buy me a coffee</h3><p class="ajak">Ilmunya gratis, semangatnya yang perlu diisi ulang.<br>Satu kopi dari kamu = satu karya baru dari aku.</p>
 <ul class="paket"><li>☕ <b>5 ribu</b><span>melek lagi</span></li><li>🚀 <b>10 ribu</b><span>ngebut bikin e-Book</span></li><li>👑 <b>25 ribu+</b><span>Donatur kesayangan ku</span></li></ul>
 <img src="media/qris.jpg" alt="Kode QRIS"><p class="ajak">Makasih Orang Baik 🫶☕💸💰</p><button id="tutupKopi">Tutup</button></dialog>
+<button id="suara" class="hidden" aria-label="Suara senja">🔊</button>
 <button id="keluarPorto" class="hidden">← Keluar</button>
 <svg width="0" height="0" style="position:absolute"><symbol id="fh" viewBox="0 0 1500 1500"><polygon points="567,314 686,433 370,750 497,877 623,750 750,877 623,1003 869,1249 743,1375 124,757"/><polygon points="933,1185 814,1066 1130,750 1003,623 877,750 750,623 877,497 630,251 757,125 1376,743"/></symbol></svg>
 <main id="beranda">
-  <div id="hero">
-    <div class="slide g on"><img class="sampul-hero" src="ebook/sampul-catur.jpg" alt="Sampul Catur.io" draggable="false"><h2>Catur.io</h2><p>Catur klasik lawan komputer. Santai aja, pikirin baik-baik.</p><button data-main="catur">Main sekarang</button></div>
-    <div class="slide b1"><img class="sampul-hero" src="ebook/sampul.jpg" alt="Sampul 4 Pilar Jago AI" draggable="false"><h2>4 Pilar Jago AI</h2><p>e-Book gratis: Model, Prompt, Skills, dan MCP.</p><button data-ke="e-Book">Baca</button></div>
-    <div class="slide b2"><img class="sampul-hero" src="ebook/sampul-jasa.jpg" alt="Sampul Web Portofolio" draggable="false"><h2>Web Portofolio</h2><p>Semua karya kamu dalam satu link. Bisa dipesan.</p><button data-jasa>Liat jasa</button></div>
+  <canvas id="ombak" aria-hidden="true"></canvas>
+  <div id="geser">
+    <div class="bento">
+      <button class="ubin k-tinggi" data-main="catur"><span class="isi"><img src="ebook/sampul-catur.jpg" alt="" draggable="false"><u>↗</u></span><span class="batang"><span><small>Game</small><b>Catur.io</b></span><em>Main</em></span></button>
+      <button class="ubin k-besar" data-baca><span class="teks"><small>e-Book</small><b>4 Pilar Jago AI</b><i>Model, Prompt, Skills, dan MCP. Gratis.</i><em>Baca</em></span><img class="buku-img" src="ebook/sampul.jpg" alt="" draggable="false"></button>
+      <button class="ubin k-lebar" data-jasa><span class="teks"><small>Jasa</small><b>Web Portofolio</b><i>Semua karya kamu dalam satu link.</i></span><span class="layar"><img src="media/contoh.jpg" alt="" draggable="false"><em>Liat detail</em></span></button>
+    </div>
   </div>
-  <div id="titik"></div>
-  <div class="isi-bawah">
-    <h3>Game</h3><div class="rak" data-game></div>
-    <h3>e-Book</h3><div class="rak" data-rak></div>
-    <h3>Jasa</h3><div class="rak"><div class="buku"><div class="sampul"><img src="ebook/sampul-jasa.jpg" alt="Sampul Web Portofolio" draggable="false"></div><b>Web Portofolio</b><button data-jasa>Liat detail</button></div></div>
-  </div>
-  <footer><svg class="logo" viewBox="0 0 1500 1500"><use href="#fh"/></svg><a href="https://instagram.com/hnfael" target="_blank" rel="noopener">@hnfael</a></footer>
+  <div id="nav-geser"><button data-arah="-1" aria-label="Sebelumnya">‹</button><span><i></i></span><button data-arah="1" aria-label="Berikutnya">›</button></div>
 </main>
 <section id="ebook" class="daftar hidden"><div class="isi-bawah"><h3>e-Book</h3><p>Semua gratis, tinggal baca.</p><div class="rak" data-rak></div></div></section>
 <section id="game" class="daftar hidden"><div class="isi-bawah"><h3>Game</h3><div class="rak" data-game></div></div></section>
@@ -238,6 +308,7 @@ function ke(nama){
   $("#keluarPorto").classList.toggle("hidden", !diPorto);
   diPorto ? (penuh(), siapSuara()) : kecil();
   sambut(diPorto);
+  senja.di(id === "beranda");
   if (id !== "jasa") $("#vidBesar").pause();
   $(".kopi-btn").classList.toggle("hidden", !["beranda","ebook","game","jasa"].includes(id));
   tombol.forEach(t => t.classList.toggle("aktif", t.textContent === (nama === "Main" ? "Game" : nama === "Baca" ? "e-Book" : nama)));
@@ -251,7 +322,7 @@ $("#form").onsubmit = async e => {
     const isi = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(DATA.iv)}, kunci, b64(DATA.isi));
     const f = document.createElement("iframe"); f.allow = "fullscreen; autoplay";
     // udah otomatis full screen: buang saran "tekan F" & tombol Full screen di porto
-    f.onload = () => { f.contentDocument.head.insertAdjacentHTML("beforeend", "<style>#fsTip,#fsBtn{display:none!important}</style>"); sebarBintang(f.contentDocument); pasangMusik(f.contentWindow); f.dataset.siap = 1; sambut(!$("#porto").classList.contains("hidden")); siapPorto(); };
+    f.onload = () => { f.contentDocument.head.insertAdjacentHTML("beforeend", "<style>#fsTip,#fsBtn{display:none!important}body:has(>.intro) #home .eyebrow{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.1s backwards}body:has(>.intro) #home h1.sapa{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.16s backwards}body:has(>.intro) #home h2.peran{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.22s backwards}body:has(>.intro) #home .poster>img{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.26s backwards}body:has(>.intro) #home .poster>.badge{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.4s backwards}body:has(>.intro) #home .hero-card{animation:layang .55s cubic-bezier(.2,.8,.2,1) 3.3s backwards}@keyframes layang{from{opacity:0;translate:0 46px;scale:.94}}</style>"); sebarBintang(f.contentDocument); pasangMusik(f.contentWindow); f.dataset.siap = 1; sambut(!$("#porto").classList.contains("hidden")); siapPorto(); };
     let siapPorto; const dimuat = new Promise(r => siapPorto = r);
     bingkai = f; f.srcdoc = new TextDecoder().decode(isi);
     $("#porto").replaceChildren(f); terbuka = true;
@@ -262,16 +333,6 @@ $("#form").onsubmit = async e => {
   } catch { kecil(); $("#pesan").textContent = "Sandi salah."; }
   $("#buka").textContent = "Buka";
 };
-// hero: geser sendiri tiap 4 detik, bisa di-swipe / klik titik
-const slide = [...document.querySelectorAll(".slide")]; let aktif = 0, jeda, x0 = null;
-const titik = slide.map((_, i) => { const t = document.createElement("button"); t.setAttribute("aria-label", "Slide " + (i + 1)); t.onclick = () => pindah(i); $("#titik").append(t); return t; });
-function pindah(i){
-  aktif = (i + slide.length) % slide.length;
-  slide.forEach((x, n) => x.classList.toggle("on", n === aktif)); titik.forEach((x, n) => x.classList.toggle("on", n === aktif));
-  clearInterval(jeda); jeda = setInterval(() => pindah(aktif + 1), 4000);
-}
-$("#hero").addEventListener("pointerdown", e => x0 = e.target.closest("button") ? null : e.clientX);
-addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) pindah(aktif + (e.clientX < x0 ? 1 : -1)); x0 = null; });
 // [nomor, judul, warna sampul, ada gambar]
 document.querySelectorAll("[data-rak]").forEach(x => x.innerHTML = `<div class="buku"><div class="sampul" style="--w:#2a1f4a"><img src="ebook/sampul.jpg" alt="Sampul 4 Pilar Jago AI" draggable="false"></div><b>4 Pilar Jago AI</b><button data-baca>Baca gratis</button></div>`);
 document.querySelectorAll("[data-game]").forEach(x => x.innerHTML = `<div class="buku"><div class="sampul"><img src="ebook/sampul-catur.jpg" alt="Sampul Catur.io" draggable="false"></div><b>Catur.io</b><button data-main="catur">Main sekarang</button></div>`);
@@ -324,7 +385,113 @@ function suaraIntro(ac){
   nada(523, 2.3, .8, .12); nada(659, 2.36, .8, .1); nada(784, 2.42, .9, .1);   // judul
 }
 addEventListener("message", e => { if (e.data === "intro-selesai") setTimeout(diamIntro, 700); });
-pindah(0);
+// laut senja: digambar langsung di kartu grafis (WebGL); kalau ga bisa, tinggal warna latarnya
+(function laut(){
+  const c = $("#ombak"), gl = c.getContext("webgl", {antialias:false, powerPreference:"low-power"}); if (!gl) return c.remove();
+  const F = `precision highp float; uniform vec2 R; uniform float T,H;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+  vec3 langit(vec2 d,vec2 m){
+    float y=max(d.y,0.);
+    vec3 c=mix(vec3(.98,.60,.30),vec3(.72,.30,.30),smoothstep(0.,.09,y));
+    c=mix(c,vec3(.22,.17,.38),smoothstep(.07,.26,y)); c=mix(c,vec3(.03,.07,.17),smoothstep(.22,.60,y));
+    float r=length(d-m);
+    c+=vec3(1.,.55,.25)*.45*exp(-r*7.); c=mix(c,vec3(1.,.90,.66),smoothstep(.052,.046,r));
+    float a=smoothstep(.48,.80,fbm(vec2(d.x*2.4+T*.008,y*13.)))*smoothstep(.0,.05,y)*smoothstep(.42,.12,y);
+    return mix(c,mix(vec3(.30,.14,.22),vec3(1.,.55,.34),exp(-r*3.)),a*.75);
+  }
+  float tinggi(vec2 p){return fbm(p*.55+vec2(0.,T*.22))*.9+fbm(p*1.7-vec2(T*.18,T*.3))*.35;}
+  void main(){
+    vec2 uv=vec2((gl_FragCoord.x-.5*R.x)/R.y, gl_FragCoord.y/R.y-H);
+    vec2 m=vec2(min(.40,.28*R.x/R.y),.014);
+    vec3 c;
+    if(uv.y>0.) c=langit(uv,m);
+    else{
+      float z=.16/(-uv.y+.004); vec2 p=vec2(uv.x*z*4.,z*4.);
+      float e=.08, k=tinggi(p), redam=1./(1.+z*.35);
+      vec3 N=normalize(vec3((k-tinggi(p+vec2(e,0.)))/e*.22*redam,1.,(k-tinggi(p+vec2(0.,e)))/e*.22*redam));
+      vec3 V=normalize(vec3(uv.x,uv.y,1.)), r=reflect(V,N); r.y=abs(r.y);
+      float fr=.12+.88*pow(1.-max(dot(-V,N),0.),4.);
+      c=mix(vec3(.01,.06,.10),langit(vec2(r.x/max(r.z,.2),r.y),m),fr);
+      float jalur=exp(-pow((uv.x-m.x)/(.025-uv.y*.35),2.));
+      c+=vec3(1.,.66,.34)*jalur*smoothstep(.50,.85,n(p*vec2(5.,9.)+vec2(T*.7,-T*1.3)))*.75;
+      c=mix(c,vec3(.80,.42,.30),smoothstep(-.035,0.,uv.y));
+    }
+    c*=1.-.35*smoothstep(.2,-1.2,uv.x)*step(0.,uv.y);
+    gl_FragColor=vec4(c+(h(gl_FragCoord.xy)-.5)/255.,1.);
+  }`;
+  const pr = gl.createProgram();
+  for (const [jenis, isi] of [[gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"], [gl.FRAGMENT_SHADER, F]]) { const sh = gl.createShader(jenis); gl.shaderSource(sh, isi); gl.compileShader(sh); gl.attachShader(pr, sh); }
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return c.remove();
+  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const R = gl.getUniformLocation(pr, "R"), T = gl.getUniformLocation(pr, "T"), H = gl.getUniformLocation(pr, "H");
+  const diam = matchMedia("(prefers-reduced-motion: reduce)").matches; let akhir = 0;
+  (function gambar(t){
+    requestAnimationFrame(gambar);
+    if (!c.clientWidth || t - akhir < 33 || (diam && akhir)) return;   // tersembunyi = ga digambar
+    akhir = t; const k = Math.min(1, 900 / c.clientWidth), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
+    // cakrawala: di laptop pas tengah, di HP ditaruh di bawah tulisan
+    gl.uniform2f(R, w, h); gl.uniform1f(T, t / 1000); gl.uniform1f(H, c.clientWidth > 760 ? .46 : .52); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  })(100);
+})();
+// papan produk digeser bebas ke samping: sentuh, tarik mouse, roda, tombol, atau panah keyboard
+(function(){
+  const g = $("#geser"), isi = $("#nav-geser i");
+  const tandai = () => { if (!g.clientWidth) return; const lebar = g.clientWidth / g.scrollWidth * 100; isi.style.width = lebar + "%"; isi.style.marginLeft = g.scrollLeft / g.scrollWidth * 100 + "%"; };
+  g.addEventListener("scroll", tandai, {passive:true}); new ResizeObserver(tandai).observe(g);
+  const lompat = arah => g.scrollBy({left: arah * g.clientWidth * .6, behavior: "smooth"});
+  g.addEventListener("wheel", e => { if (g.scrollWidth <= g.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; e.preventDefault(); g.scrollLeft += e.deltaY; }, {passive:false});
+  let x0 = null, awal = 0;
+  g.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) { x0 = e.clientX; awal = g.scrollLeft; } });
+  addEventListener("pointermove", e => { if (x0 === null) return; if (Math.abs(e.clientX - x0) > 6) g.classList.add("tarik"); if (g.classList.contains("tarik")) g.scrollLeft = awal - (e.clientX - x0); });
+  addEventListener("pointerup", () => { x0 = null; setTimeout(() => g.classList.remove("tarik")); });   // habis narik, kliknya ga kehitung
+  document.querySelectorAll("[data-arah]").forEach(b => b.onclick = () => lompat(+b.dataset.arah));
+  addEventListener("keydown", e => { if (!$("#beranda").classList.contains("hidden") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) lompat(e.key === "ArrowRight" ? 1 : -1); });
+})();
+// backsound senja: ombak + nada lembut + denting jarang, semua dibikin di browser (tanpa file)
+const senja = (() => {
+  let ac = null, utama = null, diBeranda = false, mati = localStorage.getItem("senja-mati") === "1", giliran = 0, nanti = 0;
+  function rakit(){
+    ac = new AudioContext(); utama = ac.createGain(); utama.gain.value = 0; utama.connect(ac.destination);
+    // ombak: derau halus yang pasang-surut
+    const buf = ac.createBuffer(1, ac.sampleRate * 6, ac.sampleRate), d = buf.getChannelData(0); let v = 0;
+    for (let i = 0; i < d.length; i++) { v = (v + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = v * 3.5; }
+    for (let i = 0, n = 2000; i < n; i++) d[d.length - n + i] *= 1 - i / n, d[i] *= i / n;   // sambungan loop ga bunyi "klik"
+    for (const [f, dasar, ayun, periode, mulai] of [[420, .20, .14, 9, 0], [1400, .045, .04, 13, 3]]) {
+      const src = ac.createBufferSource(), lp = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), kuat = ac.createGain();
+      src.buffer = buf; src.loop = true; lp.type = "lowpass"; lp.frequency.value = f; g.gain.value = dasar; lfo.frequency.value = 1 / periode; kuat.gain.value = ayun;
+      lfo.connect(kuat); kuat.connect(g.gain); src.connect(lp); lp.connect(g); g.connect(utama); src.start(0, mulai); lfo.start();
+    }
+  }
+  function nada(f, t, naik, lama, v){
+    const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + naik); g.gain.linearRampToValueAtTime(0, t + lama);
+    o.connect(g); g.connect(utama); o.start(t); o.stop(t + lama);
+  }
+  function lagu(){   // Fmaj7 → Em7 → Dm7 → Cmaj7, pelan
+    if (ac.currentTime < nanti - 2) return;
+    const akor = [[174.6,220,261.6,329.6],[164.8,196,246.9,293.7],[146.8,174.6,220,261.6],[130.8,164.8,196,246.9]][giliran++ % 4], t = Math.max(ac.currentTime, nanti);
+    akor.forEach(f => nada(f, t, 3, 10, .028));
+    [1.5, 4.5, 6].forEach(j => { if (Math.random() < .75) { const f = akor[Math.random() * 4 | 0] * 4; nada(f, t + j, .02, 3.5, .03); nada(f, t + j + .45, .02, 2.5, .01); } });
+    nanti = t + 8;
+  }
+  function atur(){
+    const bunyi = diBeranda && !mati && !document.hidden;
+    $("#suara").classList.toggle("hidden", !diBeranda); $("#suara").textContent = mati ? "🔇" : "🔊";
+    if (!ac) return;
+    if (bunyi) ac.resume();
+    utama.gain.setTargetAtTime(bunyi ? 1 : 0, ac.currentTime, bunyi ? 1.2 : .15);
+  }
+  // browser baru ngizinin suara setelah ada klik / tombol
+  const bangun = e => { if (ac || mati || !diBeranda || e.target.closest?.("#suara")) return; rakit(); lagu(); setInterval(() => { if (ac.state === "running") lagu(); }, 500); atur(); };
+  addEventListener("pointerdown", bangun); addEventListener("keydown", bangun);
+  document.addEventListener("visibilitychange", atur);
+  $("#suara").onclick = () => { mati = ac ? !mati : false; localStorage.setItem("senja-mati", mati ? "1" : "0"); if (!ac) { rakit(); lagu(); setInterval(() => { if (ac.state === "running") lagu(); }, 500); } atur(); };
+  return {di: x => { diBeranda = x; atur(); }, cek: () => ac && [ac.state, utama.gain.value]};
+})();
 ke("Beranda");
 </script>
 </body>

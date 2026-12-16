@@ -1,0 +1,126 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 Pilar Jago AI</title><style>*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth} body{background:#07080b;color:#d9dce3;font:16px/1.75 system-ui,sans-serif;padding:0 18px 70px}
+main{max-width:720px;margin:0 auto} h1,h2,h3{color:#fff;line-height:1.25}
+.sampul{text-align:center;padding:46px 0 28px} .sampul h1{font-size:clamp(34px,8vw,56px)} .sampul p{color:#9aa0ad;margin-top:10px}
+.unduh{display:inline-block;margin-top:20px;padding:11px 24px;border-radius:999px;background:#eef0f5;color:#07080b;font-weight:700;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px} nav a{border:1px solid #ffffff30;border-radius:999px;padding:5px 14px;color:inherit;text-decoration:none;font-size:14px}
+section{padding-top:38px;border-top:1px solid #ffffff1c;margin-top:38px} section>small{color:#9aa0ad;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+h2{font-size:28px;margin:4px 0 14px} h3{font-size:19px;margin:28px 0 10px} p{margin:10px 0} ol{padding-left:22px;margin:10px 0} li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px} th,td{border:1px solid #ffffff22;padding:9px 12px;text-align:left;vertical-align:top} th{color:#fff;background:#ffffff0d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0} .k{border:1px solid #ffffff22;border-radius:14px;padding:13px 15px;background:#0f1116} .k b{color:#fff} .k p{margin:4px 0 0;font-size:14.5px;line-height:1.6}
+.contoh{border:1px solid #ffffff22;border-left:4px solid #888;border-radius:10px;padding:12px 16px;margin:10px 0} .contoh.bagus{border-left-color:#4caf7d}
+.contoh small{display:block;color:#9aa0ad;font-weight:700} .contoh em{display:block;color:#9aa0ad;font-size:14px;margin-top:6px}
+blockquote{border-left:4px solid #eef0f5;padding:6px 16px;margin:18px 0;color:#fff;font-weight:600}
+footer{text-align:center;color:#9aa0ad;margin-top:50px;font-size:14px}
+@page{size:A4;margin:18mm 16mm}
+@media print{body{background:#fff;color:#222;padding:0;font-size:11pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h1,h2,h3,th,.k b,blockquote{color:#000} .unduh,nav{display:none} .sampul{padding:80mm 0 0;break-after:page}
+ section{border:0;margin-top:0;padding-top:0;break-before:page} h3{break-after:avoid} .k,.contoh,tr,blockquote,li{break-inside:avoid}
+ th{background:#eee} th,td,.k,.contoh{border-color:#bbb} .contoh.bagus{border-left-color:#4caf7d} .k{background:#fff} .grid{grid-template-columns:1fr 1fr} blockquote{border-color:#000}}
+@media print{body{font-size:9.6pt;line-height:1.5} p{margin:6px 0} h2{font-size:19pt;margin:2px 0 8px} h3{font-size:12pt;margin:14px 0 6px} th,td{padding:5px 9px} table{font-size:9.6pt} .k{padding:8px 11px} .k p{font-size:9.2pt;line-height:1.45} .contoh{padding:8px 12px;margin:6px 0} blockquote{margin:10px 0 0} li{margin:3px 0} .sampul p,section>small,.contoh small,.contoh em,footer{color:#555}}
+</style>
+<style>
+/* tampilan baca: satu layar satu topik, geser ke bawah (PDF tetap pakai <main>) */
+#geser{display:none}
+@media screen{
+ body{padding:0;overflow:hidden} main{display:none}
+ #geser{display:block;scrollbar-width:none;outline:0;height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+ .layar{--a:#a78bfa;min-height:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 22px 64px;position:relative;overflow:hidden;
+   background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--a) 24%,transparent),transparent 70%),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/44px 44px,#07080b}
+ .dalam{width:100%;max-width:720px;opacity:0;transform:translateY(34px);transition:opacity .55s,transform .55s}
+ .layar.muncul .dalam{opacity:1;transform:none}
+ .layar h1,.layar h2,.layar h3{color:#fff} .tag{display:inline-block;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:999px;padding:3px 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+ .layar h3{font-size:clamp(24px,5vw,34px);margin:14px 0 14px}
+ .layar .k{background:color-mix(in srgb,var(--a) 9%,#0d0f15);border-color:color-mix(in srgb,var(--a) 35%,transparent)} .layar .k b{color:var(--a);font-size:17px}
+ .layar th{background:color-mix(in srgb,var(--a) 18%,#0d0f15);color:var(--a)} .layar td{background:#0d0f15cc} .layar td:first-child{color:#fff;font-weight:600}
+ .layar blockquote{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent);border-radius:0 14px 14px 0;padding:14px 18px;font-size:18px}
+ .layar .contoh{background:#0d0f15} .layar .contoh.bagus{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,#0d0f15)}
+ .layar ol{list-style:none;padding:0;counter-reset:l} .layar ol li{counter-increment:l;display:grid;grid-template-columns:36px 1fr;gap:12px;margin:10px 0} .layar ol li::before{content:counter(l);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#07080b;font-weight:800;grid-row:span 2}
+ .buka{text-align:center} .buka h2{font-size:clamp(30px,7vw,52px);margin:16px 0} .buka p{text-align:center}
+ .gbr{width:min(250px,56vw,30vh);margin:0 auto 22px;display:block;fill:none;stroke:var(--a);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--a) 60%,transparent));animation:layang 4s ease-in-out infinite}
+ @keyframes layang{50%{transform:translateY(-10px)}}
+ .sampul2 h1{font-size:clamp(46px,11vw,88px);line-height:1.02;text-align:center} .sampul2 h1 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+ .tiang{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px auto 26px;max-width:460px;align-items:end}
+ .tiang a{--a:#fff;cursor:pointer;text-decoration:none;text-align:center;color:var(--a);font-size:13px;font-weight:700}
+ .tiang i{display:block;height:clamp(80px,18vh,150px);margin-bottom:8px;border-radius:12px 12px 4px 4px;border-top:7px solid var(--a);background:linear-gradient(color-mix(in srgb,var(--a) 55%,transparent),color-mix(in srgb,var(--a) 6%,transparent));font:800 30px/clamp(80px,18vh,150px) system-ui;font-style:normal;color:#fff;transform-origin:bottom;animation:naik .8s backwards}
+ .tiang a:nth-child(2) i{animation-delay:.12s} .tiang a:nth-child(3) i{animation-delay:.24s} .tiang a:nth-child(4) i{animation-delay:.36s}
+ @keyframes naik{from{transform:scaleY(0)}}
+ .turun{position:absolute;bottom:14px;left:50%;translate:-50% 0;background:none;border:0;color:#9aa0ad;font:13px system-ui;cursor:pointer;animation:layang 1.8s ease-in-out infinite;white-space:nowrap}
+ .pdf{position:fixed;right:12px;bottom:12px;z-index:5;background:#eef0f5;color:#07080b;border-radius:999px;padding:9px 16px;font:700 13px system-ui;text-decoration:none}
+@media screen and (max-width:700px){.pdf{top:10px;bottom:auto}}
+}
+@media screen{.tiang{max-width:520px} .tiang i{display:grid;place-items:center;padding:0 8px} .tiang .gbr{width:100%;max-width:90px;margin:0;animation:none;stroke-width:6}}
+@media screen{.pdf{opacity:.55;cursor:default}}
+</style></head><body><main>
+<div class="sampul"><h1>4 Pilar Jago AI</h1><p>Model, Prompt, Skills, dan MCP — empat hal dasar supaya lancar memakai AI,<br>dijelaskan tanpa istilah rumit.</p><p>@hnfael</p></div>
+<nav><a href="#model">Model</a><a href="#prompt">Prompt</a><a href="#skills">Skills</a><a href="#mcp">MCP</a><a href="#ringkasan">Ringkasan</a></nav>
+<section id="model"><small>Pilar 1 · Model</small><h2>Model adalah otak AI</h2>
+<p>Model adalah bagian AI yang berpikir dan menjawab. Ia belajar dari sangat banyak tulisan (buku, artikel, percakapan), sehingga paham bahasa dan bisa menjawab pertanyaan, menulis, dan menganalisis.</p>
+<p>Contoh model: Claude, ChatGPT, dan Gemini. Aplikasinya hanyalah ruang kerja tempat kita berbicara dengan model itu.</p>
+<p>Bayangkan model sebagai karyawan: ada yang junior (cepat dan murah), ada yang senior (teliti tapi mahal).</p>
+<h3>Yang membedakan satu model dari yang lain</h3>
+<table><tr><th>Aspek</th><th>Artinya</th></tr><tr><td>Kemampuan</td><td>Seberapa teliti ia berpikir. Model besar lebih cocok untuk soal rumit.</td></tr><tr><td>Kecepatan</td><td>Seberapa cepat ia menjawab. Model kecil biasanya lebih cepat.</td></tr><tr><td>Biaya</td><td>Harga setiap pemakaian. Makin besar modelnya, biasanya makin mahal.</td></tr><tr><td>Daya ingat</td><td>Seberapa panjang obrolan atau dokumen yang bisa dipegang sekaligus. Terlalu panjang, bagian awal bisa terlupa.</td></tr><tr><td>Jenis masukan</td><td>Ada yang bisa membaca gambar dan PDF, ada yang hanya teks.</td></tr></table>
+<h3>Pilih model sesuai tugas</h3>
+<p>Tidak semua tugas butuh model terbesar. Memilih yang pas membuat hasil bagus dan biaya hemat.</p>
+<div class="grid"><div class="k"><b>Tugas ringan</b><p>Mengelompokkan 1.000 komentar pelanggan jadi positif atau negatif. Cukup model kecil: cepat dan murah.</p></div><div class="k"><b>Pekerjaan harian</b><p>Menulis email, merangkum bacaan, menjelaskan pelajaran. Model menengah seimbang antara mutu dan harga.</p></div><div class="k"><b>Tugas rumit</b><p>Menyusun strategi bisnis atau soal logika berlapis. Pakai model besar, walau lebih mahal dan lebih lambat.</p></div></div>
+<blockquote>Jangan pakai direktur untuk fotokopi, jangan pakai magang untuk negosiasi kontrak. Dan karena AI bisa salah dengan nada yakin, hasil penting tetap dicek.</blockquote></section><section id="prompt"><small>Pilar 2 · Prompt</small><h2>Prompt adalah briefing untuk AI</h2>
+<p>Prompt adalah instruksi yang kita tulis kepada AI. AI tidak bisa membaca pikiran, ia hanya tahu apa yang tertulis. Karena itu, cara kita menulis menentukan hasilnya.</p>
+<p>“Buatkan caption” menghasilkan jawaban umum. “Buatkan caption untuk keripik pisang, target ibu-ibu” menghasilkan jawaban yang tepat.</p>
+<p>Seperti memberi briefing ke karyawan baru: briefing kabur menghasilkan kerja kabur.</p>
+<h3>Enam unsur instruksi yang baik</h3>
+<div class="grid"><div class="k"><b>Peran</b><p>AI berperan sebagai siapa. Contoh: penulis promosi.</p></div><div class="k"><b>Tugas</b><p>Apa yang dikerjakan. Contoh: buat 3 caption.</p></div><div class="k"><b>Konteks</b><p>Untuk siapa dan untuk apa. Contoh: keripik pisang untuk ibu-ibu.</p></div><div class="k"><b>Contoh</b><p>Seperti apa hasil yang diinginkan. Tunjukkan satu contoh gaya.</p></div><div class="k"><b>Format</b><p>Bentuk hasil. Contoh: tabel, 3 poin, maksimal 2 kalimat.</p></div><div class="k"><b>Batasan</b><p>Hal yang dihindari. Contoh: jangan pakai kata “termurah”.</p></div></div>
+<p>Tidak harus lengkap semua. Yang paling penting: tugas dan konteks.</p>
+<h3>Sebelum dan sesudah</h3>
+<div class="contoh"><small>Sebelum</small>Buatkan caption.<em>Hasil: umum, tidak nyambung dengan produkmu.</em></div>
+<div class="contoh bagus"><small>Sesudah</small>Kamu penulis promosi UMKM. Buat 3 caption Instagram untuk keripik pisang rumahan, target ibu-ibu, nada hangat, maksimal 2 kalimat, tutup dengan ajakan beli.<em>Hasil: spesifik dan siap dipakai.</em></div>
+<blockquote>Hasil kurang pas? Sebutkan bagian yang perlu diperbaiki, lalu ulangi. Menulis instruksi itu seperti berdialog.</blockquote></section><section id="skills"><small>Pilar 3 · Skills</small><h2>Skill adalah resep yang disimpan</h2>
+<p>Skill adalah panduan kerja tertulis untuk satu jenis tugas. Isinya langkah-langkah, aturan, dan contoh hasil yang benar, disimpan sekali lalu dipakai berulang.</p>
+<p>Contoh: skill “caption Instagram toko” berisi gaya bahasa, panjang maksimal, dan satu contoh caption yang benar.</p>
+<p>Prompt itu briefing lisan yang diulang tiap hari. Skill itu prosedur tertulis yang tinggal dibuka.</p>
+<h3>Kenapa perlu skill</h3>
+<div class="grid"><div class="k"><b>Hemat waktu</b><p>Tidak perlu menjelaskan ulang dari awal. Cukup panggil skill-nya, AI langsung tahu cara kerjanya.</p></div><div class="k"><b>Hasil konsisten</b><p>Hari ini, besok, atau dipakai orang lain, hasilnya tetap sesuai standar yang sama.</p></div><div class="k"><b>Ilmu tidak hilang</b><p>Cara kerja terbaik tersimpan rapi, tidak hanya ada di kepala satu orang.</p></div></div>
+<p>Seperti resep di buku masak: siapa pun yang membacanya bisa memasak dengan rasa yang sama.</p>
+<h3>Isi sebuah skill</h3>
+<table><tr><th>Bagian</th><th>Isinya</th></tr><tr><td>Nama dan deskripsi</td><td>Nama skill dan kapan ia dipakai. Ini bagian terpenting, karena AI memakainya untuk memilih skill yang tepat.</td></tr><tr><td>Langkah kerja</td><td>Urutan pekerjaan yang harus diikuti, ditulis jelas seperti prosedur kerja.</td></tr><tr><td>Hal yang dihindari</td><td>Kesalahan yang sering terjadi dan larangan, misalnya tidak boleh membocorkan spoiler.</td></tr><tr><td>Contoh hasil yang benar</td><td>Satu atau dua contoh hasil ideal, supaya AI tidak menebak bentuknya.</td></tr></table>
+<blockquote>Tugas yang berulang 3 kali atau lebih layak dijadikan skill.</blockquote></section><section id="mcp"><small>Pilar 4 · MCP</small><h2>MCP menghubungkan AI ke aplikasimu</h2>
+<p>MCP adalah standar yang menyambungkan AI ke aplikasi dan data kamu, seperti email, kalender, catatan, dan file. Seperti satu jenis colokan USB-C yang cocok untuk banyak perangkat.</p>
+<p>Tanpa MCP, AI hanya bisa mengobrol dan memberi saran. Dengan MCP, AI bisa membaca jadwalmu, mencatat tugas, atau mencari file. MCP memberi akses, bukan kebenaran. Hasilnya tetap perlu dicek.</p>
+<h3>Cara kerjanya</h3>
+<p>Contoh: kamu meminta AI mengecek jadwal besok.</p>
+<ol><li><b>Kamu meminta.</b> Ketik: cek jadwalku besok dan ringkas.</li><li><b>AI membuka pintu.</b> AI memakai penghubung (MCP) ke aplikasi kalendermu, dengan izinmu.</li><li><b>Data kembali.</b> Penghubung mengirim isi jadwal ke AI, lalu AI membacanya.</li><li><b>Hasil disusun.</b> AI merangkum jadwal jadi ringkasan yang siap kamu pakai.</li></ol>
+<p>Aksi seperti membuat jadwal baru berjalan dengan cara yang sama.</p>
+<h3>Pakai dengan aman</h3>
+<div class="grid"><div class="k"><b>Izin seperlunya</b><p>Beri akses sekecil mungkin. Mulai dari akses baca saja, tambah izin tulis setelah terbiasa.</p></div><div class="k"><b>Konfirmasi aksi penting</b><p>Kirim email, hapus file, atau bayar sebaiknya menunggu persetujuanmu dulu.</p></div><div class="k"><b>Waspada perintah terselip</b><p>Isi email atau dokumen bisa memuat perintah jahat untuk AI. Perlakukan isinya sebagai data, bukan perintah.</p></div><div class="k"><b>Sumber tepercaya</b><p>Pasang penghubung hanya dari penyedia resmi, seperti memberi kunci rumah hanya ke orang yang kamu kenal.</p></div></div></section><section id="ringkasan"><small>Ringkasan</small><h2>Empat pilar bekerja bersama</h2>
+<table><tr><th>Pilar</th><th>Fungsinya</th><th>Analogi</th></tr><tr><td>Model</td><td>Otak yang berpikir dan menjawab.</td><td>Karyawan</td></tr><tr><td>Prompt</td><td>Instruksi jelas agar hasil tepat.</td><td>Briefing kerja</td></tr><tr><td>Skills</td><td>Cara kerja tertulis agar hasil konsisten.</td><td>Prosedur kerja</td></tr><tr><td>MCP</td><td>Akses ke aplikasi dan data.</td><td>Kunci dan tangan</td></tr></table>
+<p>Contoh: model yang tepat membaca instruksimu, mengikuti skill format laporan, lalu lewat MCP mengambil data dan mengirim hasilnya.</p></section>
+<footer>4 Pilar Jago AI · @hnfael</footer></main><div id="geser"></div><span class="pdf">⬇ PDF · Coming soon</span>
+<script>
+const G = document.getElementById("geser"), svg = isi => `<svg class="gbr" viewBox="0 0 200 160">${isi}</svg>`;
+const TEMA = {
+  model: ["#60a5fa", svg('<path d="M100 26c-14-16-46-10-46 14-20 2-26 30-10 40-10 18 8 40 28 32 4 20 28 24 28 6zM100 26c14-16 46-10 46 14 20 2 26 30 10 40 10 18-8 40-28 32-4 20-28 24-28 6zM100 26v92"/><path d="M76 58h24M124 74h-24M80 94h20"/><circle cx="72" cy="58" r="5"/><circle cx="128" cy="74" r="5"/><circle cx="76" cy="94" r="5"/>')],
+  prompt: ["#a78bfa", svg('<path d="M24 24h152a10 10 0 0 1 10 10v70a10 10 0 0 1-10 10H92l-36 28v-28H24a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10z"/><path d="M40 52h96M40 72h116M40 92h50"/><path d="M104 84v18"/>')],
+  skills: ["#f472b6", svg('<rect x="44" y="14" width="112" height="134" rx="12"/><path d="M72 14v134"/><path d="M90 46l8 8 14-16M90 80l8 8 14-16M90 114l8 8 14-16M124 50h16M124 84h16M124 118h16"/>')],
+  mcp: ["#34d399", svg('<rect x="68" y="56" width="64" height="48" rx="12"/><path d="M84 56V36M116 56V36M100 104v16c0 14-12 20-30 20"/><rect x="12" y="20" width="40" height="34" rx="6"/><path d="M12 26l20 16 20-16M148 24h40v34h-40zM148 34h40M156 18v10M180 18v10M146 108h18l6 8h20v30h-44z"/><path d="M68 72L52 48M132 72l16-24M132 92l14 26"/>')],
+  ringkasan: ["#fbbf24", svg('<path d="M20 44L100 12l80 32zM24 140h152M14 154h172M44 58v68M80 58v68M120 58v68M156 58v68M30 52h140M30 132h140"/>')]
+};
+const layar = (warna, isi, id = "", cls = "") => { const d = document.createElement("section"); d.className = "layar"; d.style.setProperty("--a", warna); d.dataset.id = id; d.innerHTML = `<div class="dalam ${cls}">${isi}</div>`; G.append(d); return d; };
+layar("#a78bfa", `<h1>4 Pilar<br><em>Jago AI</em></h1><div class="tiang">${["model","prompt","skills","mcp"].map((k, i) => `<a data-ke="${k}" style="--a:${TEMA[k][0]}"><i>${TEMA[k][1]}</i>${k === "mcp" ? "MCP" : k[0].toUpperCase() + k.slice(1)}</a>`).join("")}</div><p>Empat hal dasar supaya lancar memakai AI, tanpa istilah rumit.</p>`, "", "buka sampul2");
+document.querySelectorAll("main section").forEach(sec => {
+  const [warna, gambar] = TEMA[sec.id], label = sec.querySelector("small").textContent, judul = sec.querySelector("h2").textContent;
+  const bagian = [[]];
+  [...sec.children].slice(2).forEach(el => { if (el.tagName === "H3") bagian.push([]); bagian.at(-1).push(el.outerHTML); });
+  const awal = bagian.shift();
+  const pembuka = awal.filter(h => !h.startsWith("<table")), tabel = awal.filter(h => h.startsWith("<table"));
+  layar(warna, `${gambar}<span class="tag">${label}</span><h2>${judul}</h2>${pembuka.join("")}`, sec.id, "buka");
+  if (tabel.length) layar(warna, `<span class="tag">${label}</span><h3>${judul}</h3>${tabel.join("")}`);
+  bagian.forEach(b => layar(warna, `<span class="tag">${label}</span>${b.join("")}`));
+});
+const semua = [...G.children], lompat = d => G.scrollTo({top: d.offsetTop});
+semua.slice(0, -1).forEach((d, n) => { const t = document.createElement("button"); t.className = "turun"; t.textContent = "geser ke bawah ↓"; t.onclick = () => lompat(semua[n + 1]); d.append(t); });
+G.querySelectorAll("[data-ke]").forEach(a => a.onclick = () => lompat(G.querySelector(`[data-id="${a.dataset.ke}"]`)));
+const lihat = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("muncul", e.isIntersecting)), {root: G, threshold: .15});
+semua.forEach(d => lihat.observe(d));
+G.tabIndex = 0; G.focus();
+addEventListener("focus", () => G.focus());
+</script></body></html>

@@ -222,6 +222,9 @@
   #suara,#waktu{left:auto;right:17px;display:none} body.setel #suara,body.setel #waktu{display:block;animation:apung .25s backwards}
   #suara{bottom:130px} #waktu{bottom:184px}
   #panelWaktu{left:auto;right:72px;bottom:76px;width:min(300px,calc(100vw - 86px))}
+  #keluarMain{position:fixed;left:14px;bottom:14px;z-index:30;padding:9px 18px;font-size:14px;background:#15171ddd;color:#eef0f5;box-shadow:0 8px 24px #000a}
+  #keluarMain:hover{background:#eef0f5;color:#07080b}
+  @media(max-width:760px){#keluarMain.di-catur{bottom:auto;top:66px;left:auto;right:10px;padding:6px 14px}}
 </style>
 </head>
 <body>
@@ -282,6 +285,7 @@
     </div>
   </div>
 </div></section>
+<button id="keluarMain" class="hidden">← Keluar</button>
 <section id="main-game" class="hidden"></section>
 <section id="kunci" class="hal hidden"><div class="kaca">
   <svg class="logo" viewBox="0 0 1500 1500"><use href="#fh"/></svg>
@@ -334,6 +338,9 @@ function ke(nama){
   const id = {Beranda: "beranda", "e-Book": "ebook", Game: "game", Jasa: "jasa", Main: "main-game", Baca: "main-game"}[nama] ?? (terbuka ? "porto" : "kunci");
   for (const x of ["beranda", "ebook", "game", "jasa", "main-game", "kunci", "porto"]) $("#" + x).classList.toggle("hidden", x !== id);
   if (id !== "main-game") { $("#main-game").replaceChildren(); diamIntro(); }
+  $("#keluarMain").classList.toggle("hidden", id !== "main-game");
+  $("#keluarMain").classList.toggle("di-catur", nama === "Main");
+  if (id === "main-game") $("#keluarMain").onclick = () => ke(nama === "Main" ? "Game" : "e-Book");
   const diPorto = id === "porto";
   document.body.classList.toggle("penuh", diPorto);
   $("#keluarPorto").classList.toggle("hidden", !diPorto);

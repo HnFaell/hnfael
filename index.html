@@ -217,11 +217,17 @@
   .bento .ubin,.papan .ubin{background:#04101c59;backdrop-filter:blur(2px)}
   .bento button.ubin:hover,.papan button.ubin:hover{background:#14283f80}
   @media(max-width:760px){.produk{grid-template-columns:minmax(0,1fr)} .produk>*{min-width:0} .kecil{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  #gerigi{position:fixed;right:17px;bottom:76px;z-index:20;width:46px;height:46px;padding:0;background:#04101cb3;color:#eef0f5;font-size:20px;transition:rotate .35s}
+  body.setel #gerigi{rotate:90deg}
+  #suara,#waktu{left:auto;right:17px;display:none} body.setel #suara,body.setel #waktu{display:block;animation:apung .25s backwards}
+  #suara{bottom:130px} #waktu{bottom:184px}
+  #panelWaktu{left:auto;right:72px;bottom:76px;width:min(300px,calc(100vw - 86px))}
 </style>
 </head>
 <body>
 <canvas id="ombak" aria-hidden="true"></canvas>
 <nav id="atas"></nav>
+<button id="gerigi" class="hidden" aria-label="Pengaturan" aria-expanded="false">⚙️</button>
 <button id="waktu" class="hidden" aria-label="Atur waktu">🕒</button>
 <div id="panelWaktu" class="hidden">
   <b id="jamTeks"></b>
@@ -337,7 +343,7 @@ function ke(nama){
   if (id !== "jasa") $("#vidBesar").pause();
   $(".kopi-btn").classList.toggle("hidden", !["beranda","ebook","game","jasa"].includes(id));
   const laut = ["beranda","ebook","game","jasa"].includes(id);
-  $("#ombak").classList.toggle("hidden", !laut); $("#waktu").classList.toggle("hidden", !laut); if (!laut) $("#panelWaktu").classList.add("hidden");
+  $("#ombak").classList.toggle("hidden", !laut); $("#waktu").classList.toggle("hidden", !laut); $("#gerigi").classList.toggle("hidden", !laut); bukaSetel(false);
   tombol.forEach(t => t.classList.toggle("aktif", t.textContent === (nama === "Main" ? "Game" : nama === "Baca" ? "e-Book" : nama)));
   if (id === "kunci") $("#sandi").focus();
 }
@@ -422,6 +428,10 @@ function tampilJam(){
   document.querySelectorAll("[data-jam]").forEach(b => b.classList.toggle("on", atur ? b.dataset.jam === String(+jamAtur) : b.dataset.jam === ""));
 }
 function setJam(v){ jamAtur = v; v === "" ? localStorage.removeItem("jam-langit") : localStorage.setItem("jam-langit", v); tampilJam(); dispatchEvent(new Event("jam-ganti")); }
+// sound & waktu disembunyiin di balik gerigi
+function bukaSetel(ya){ document.body.classList.toggle("setel", ya); $("#gerigi").setAttribute("aria-expanded", ya); if (!ya) $("#panelWaktu").classList.add("hidden"); }
+$("#gerigi").onclick = () => bukaSetel(!document.body.classList.contains("setel"));
+addEventListener("pointerdown", e => { if (!e.target.closest("#gerigi,#suara,#waktu,#panelWaktu")) bukaSetel(false); });
 $("#waktu").onclick = () => { $("#panelWaktu").classList.toggle("hidden"); tampilJam(); };
 $("#geserJam").oninput = e => setJam(e.target.value);
 document.querySelectorAll("[data-jam]").forEach(b => b.onclick = () => setJam(b.dataset.jam));

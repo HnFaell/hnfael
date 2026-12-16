@@ -97,7 +97,7 @@
   .wa:hover{background:#eef0f5;color:#07080b}
   #kunci{position:relative;overflow-y:auto;isolation:isolate}
   #kunci::before,#kunci::after{content:"";position:absolute;inset:0;z-index:-1;background:url(media/kunci.jpg) center/cover}
-  #kunci::after{background-image:url(media/kunci.jpg);opacity:0;transition:opacity .7s}
+  #kunci::after{background:#030405;opacity:0;transition:opacity .7s}
   #kunci.kebuka::after{opacity:1} #kunci.kebuka .kaca{opacity:0;transform:scale(.94)}
   .kaca{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,440px);padding:30px 24px;border-radius:26px;background:#0f1116f2;border:1px solid #ffffff26;backdrop-filter:blur(8px);box-shadow:0 30px 80px #000a;transition:opacity .4s,transform .4s}
   .kaca .logo{width:70px} .kaca h1{font-size:34px} .kaca input{min-width:0;width:220px}
@@ -250,10 +250,11 @@ $("#form").onsubmit = async e => {
     const isi = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(DATA.iv)}, kunci, b64(DATA.isi));
     const f = document.createElement("iframe"); f.allow = "fullscreen; autoplay";
     // udah otomatis full screen: buang saran "tekan F" & tombol Full screen di porto
-    f.onload = () => { f.contentDocument.head.insertAdjacentHTML("beforeend", "<style>#fsTip,#fsBtn{display:none!important}</style>"); sebarBintang(f.contentDocument); pasangMusik(f.contentWindow); f.dataset.siap = 1; sambut(!$("#porto").classList.contains("hidden")); };
+    f.onload = () => { f.contentDocument.head.insertAdjacentHTML("beforeend", "<style>#fsTip,#fsBtn{display:none!important}</style>"); sebarBintang(f.contentDocument); pasangMusik(f.contentWindow); f.dataset.siap = 1; sambut(!$("#porto").classList.contains("hidden")); siapPorto(); };
+    let siapPorto; const dimuat = new Promise(r => siapPorto = r);
     bingkai = f; f.srcdoc = new TextDecoder().decode(isi);
     $("#porto").replaceChildren(f); terbuka = true;
-    $("#kunci").classList.add("kebuka"); await new Promise(r => setTimeout(r, 750));   // blur-nya "kebuka" dulu
+    $("#kunci").classList.add("kebuka"); await Promise.all([dimuat, new Promise(r => setTimeout(r, 750))]);   // gelap dulu & porto selesai dimuat, biar yang pertama keliatan FH
     ke("Portofolio"); $("#kunci").classList.remove("kebuka");
   } catch { kecil(); $("#pesan").textContent = "Sandi salah."; }
   $("#buka").textContent = "Buka";

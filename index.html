@@ -96,8 +96,9 @@
   .wa{padding:12px 24px;border-radius:999px;border:1px solid #ffffff40;color:inherit;text-decoration:none;font-weight:600}
   .wa:hover{background:#eef0f5;color:#07080b}
   #kunci{position:relative;overflow-y:auto;isolation:isolate}
-  #kunci::before,#kunci::after{content:"";position:absolute;inset:0;z-index:-1;background:url(media/kunci.jpg) center/cover}
+  #kunci::before,#kunci::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 30%,#14161d,#030405 70%)}
   #kunci::after{background:#030405;opacity:0;transition:opacity .7s}
+  #tirai{position:fixed;inset:0;z-index:999;background:#030405}
   #kunci.kebuka::after{opacity:1} #kunci.kebuka .kaca{opacity:0;transform:scale(.94)}
   .kaca{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,440px);padding:30px 24px;border-radius:26px;background:#0f1116f2;border:1px solid #ffffff26;backdrop-filter:blur(8px);box-shadow:0 30px 80px #000a;transition:opacity .4s,transform .4s}
   .kaca .logo{width:70px} .kaca h1{font-size:34px} .kaca input{min-width:0;width:220px}
@@ -255,7 +256,9 @@ $("#form").onsubmit = async e => {
     bingkai = f; f.srcdoc = new TextDecoder().decode(isi);
     $("#porto").replaceChildren(f); terbuka = true;
     $("#kunci").classList.add("kebuka"); await Promise.all([dimuat, new Promise(r => setTimeout(r, 750))]);   // gelap dulu & porto selesai dimuat, biar yang pertama keliatan FH
-    ke("Portofolio"); $("#kunci").classList.remove("kebuka");
+    // tirai gelap nutupin porto sampai FH udah kegambar (HP suka nampilin porto duluan)
+    const tirai = document.body.appendChild(Object.assign(document.createElement("div"), {id: "tirai"}));
+    ke("Portofolio"); $("#kunci").classList.remove("kebuka"); setTimeout(() => tirai.remove(), 400);
   } catch { kecil(); $("#pesan").textContent = "Sandi salah."; }
   $("#buka").textContent = "Buka";
 };

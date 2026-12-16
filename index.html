@@ -333,14 +333,23 @@ function sebarBintang(d){
   });
 }
 const sambut = masuk => { const w = bingkai?.dataset.siap && bingkai.contentWindow; if (!w) return; w.sndSet(masuk); if (masuk) { w.intro(); bingkai.focus(); w.focus(); } };  // fokus ke porto biar tombol panah langsung jalan
-function ke(nama){
+// riwayat halaman: tombol kembali di HP balik ke halaman sebelumnya, bukan keluar web
+function catat(nama){
+  if (!history.state) history.replaceState({h:nama}, "");
+  else if (history.state.h !== nama) history.pushState({h:nama}, "");
+}
+addEventListener("popstate", e => {
+  const s = e.state || {h:"Beranda"}, h = {Main:"Game", Baca:"e-Book"}[s.h] ?? s.h;
+  ke(h, true); if (h === "Jasa") detailJasa(!!s.d);
+});
+function ke(nama, dariRiwayat){
   if (nama === "Keluar") return location.reload();   // balik ke beranda, Porto kekunci lagi
   const id = {Beranda: "beranda", "e-Book": "ebook", Game: "game", Jasa: "jasa", Main: "main-game", Baca: "main-game"}[nama] ?? (terbuka ? "porto" : "kunci");
   for (const x of ["beranda", "ebook", "game", "jasa", "main-game", "kunci", "porto"]) $("#" + x).classList.toggle("hidden", x !== id);
   if (id !== "main-game") { $("#main-game").replaceChildren(); diamIntro(); }
   $("#keluarMain").classList.toggle("hidden", id !== "main-game");
   $("#keluarMain").classList.toggle("di-catur", nama === "Main");
-  if (id === "main-game") $("#keluarMain").onclick = () => ke(nama === "Main" ? "Game" : "e-Book");
+  if (id === "main-game") $("#keluarMain").onclick = () => history.back();
   const diPorto = id === "porto";
   document.body.classList.toggle("penuh", diPorto);
   $("#keluarPorto").classList.toggle("hidden", !diPorto);
@@ -353,6 +362,7 @@ function ke(nama){
   $("#ombak").classList.toggle("hidden", !laut); $("#waktu").classList.toggle("hidden", !laut); $("#gerigi").classList.toggle("hidden", !laut); bukaSetel(false);
   tombol.forEach(t => t.classList.toggle("aktif", t.textContent === (nama === "Main" ? "Game" : nama === "Baca" ? "e-Book" : nama)));
   if (id === "kunci") $("#sandi").focus();
+  if (!dariRiwayat) catat(nama);
 }
 $("#form").onsubmit = async e => {
   e.preventDefault(); penuh(); siapSuara(); $("#pesan").textContent = ""; $("#buka").textContent = "Membuka…";
@@ -382,9 +392,9 @@ document.querySelectorAll("[data-baca]").forEach(b => b.onclick = () => {
 const detailJasa = buka => {
   $("#daftarJasa").classList.toggle("hidden", buka); $("#detailJasa").classList.toggle("hidden", !buka); $("#balikJasa").classList.toggle("hidden", !buka); $("#jasa").scrollTop = 0; if (buka) pratinjau(0); putar(buka);
 };
-$("#bukaPorto").onclick = () => detailJasa(true);
-$("#balikJasa").onclick = () => detailJasa(false);
-tombol.find(t => t.textContent === "Jasa").addEventListener("click", () => detailJasa(false));
+$("#bukaPorto").onclick = () => { history.pushState({h:"Jasa", d:1}, ""); detailJasa(true); };
+$("#balikJasa").onclick = () => history.back();
+tombol.find(t => t.textContent === "Jasa").addEventListener("click", () => { history.replaceState({h:"Jasa"}, ""); detailJasa(false); });
 const putar = ya => ya ? $("#vidBesar").play().catch(() => {}) : $("#vidBesar").pause();
 function pratinjau(n){   // 0 = video, 1..3 = gambar
   $("#vidBesar").classList.toggle("hidden", n !== 0); $("#ssBesar").classList.toggle("hidden", n === 0);
@@ -403,7 +413,7 @@ document.querySelectorAll("[data-kopi]").forEach(b => b.onclick = () => $("#kopi
 (function ajakKopi(){ setTimeout(() => { const k = $(".kopi-btn"); k.classList.add("bicara"); setTimeout(() => { k.classList.remove("bicara"); ajakKopi(); }, 5000); }, 30000 + Math.random() * 30000); })();
 $("#tutupKopi").onclick = () => $("#kopi").close();
 $("#kopi").onclick = e => { if (e.target === $("#kopi")) $("#kopi").close(); };
-document.querySelectorAll("[data-jasa]").forEach(b => b.onclick = () => { ke("Jasa"); detailJasa(true); });
+document.querySelectorAll("[data-jasa]").forEach(b => b.onclick = () => { ke("Jasa"); history.replaceState({h:"Jasa", d:1}, ""); detailJasa(true); });
 document.querySelectorAll("[data-ke]").forEach(b => b.onclick = () => ke(b.dataset.ke));
 document.querySelectorAll("[data-main]").forEach(b => b.onclick = () => {
   ke("Main"); const f = document.createElement("iframe"); f.src = `game/${b.dataset.main}/index.html`; f.title = "Game"; f.allow = "autoplay"; $("#main-game").replaceChildren(f);

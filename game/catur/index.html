@@ -424,7 +424,8 @@ const waiting=()=>cur.t!==me||busy;
 /* ---- gambar ---- */
 function draw(real){
  const n=view??log.length,s=n<log.length?log[n].s:cur,live=view===null;
- const b=!live?s.b:real?cur.b:ghost(),e=log[n-1];
+ const b=!live?s.b:real===true?cur.b:ghost(),e=log[n-1];
+ if(live&&real&&real!==true)b[real.f]=cur.b[real.f];   // komputer lagi jalan: pre-move tetap kelihatan, bidak dia mulai dari asalnya
  const ck=!(live&&pres.length)&&inCheck(s)?kingSq(s.b,s.t):-1;
  const tg=live&&!result&&sel>=0&&b[sel]?(waiting()?reach(b,sel):legal(cur).filter(m=>m.f===sel).map(m=>m.t)):[];
  let h='';
@@ -469,21 +470,24 @@ function slide(m){
   img.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px)`;}
  bunyi(m,cur);
 }
-function move(m,r){
+function move(m,r,kilat){
  const s=cur,mine=s.t===me,g=gen,x={s,m,n:san(s,m,legal(s)),r:r||''};
- drag=null;sel=-1;view=null;pesan='';petunjuk=0;hijau=null;marks.clear();busy=false;draw(true);busy=true;
- bd.querySelector('.rt')?.remove();slide(m);
- setTimeout(()=>{if(g!==gen)return;log.push(x);cur=play(s,m);keys.push(key(cur));busy=false;
+ drag=null;sel=-1;view=null;pesan='';petunjuk=0;hijau=null;marks.clear();busy=false;
+ // pre-move: bidaknya udah nangkring di tujuan, jadi langsung sah tanpa digeser ulang
+ if(kilat)bunyi(m,cur);else{draw(mine?true:m);bd.querySelector('.rt')?.remove();slide(m);}
+ busy=true;
+ const beres=()=>{if(g!==gen)return;log.push(x);cur=play(s,m);keys.push(key(cur));busy=false;
   const v=verdict();v?finish(v):draw();
   melayang(x);
   if(mine)setTimeout(()=>{if(g!==gen)return;x.r=rate(s,m);if(!drag)draw();if(!result)think();},60);
   else if(pres.length&&!result)setTimeout(()=>{if(g===gen)runPre();},160);
- },SLIDE+20);
+ };
+ if(kilat)beres();else setTimeout(beres,SLIDE+20);
 }
 function runPre(){
  const q=pres.shift();if(!q||result)return draw();
  const m=legal(cur).find(x=>x.f===q.f&&x.t===q.t&&(!x.pr||x.pr==='Q'));
- if(m)move(m);else{pres=[];sel=-1;draw();}
+ if(m)move(m,'',true);else{pres=[];sel=-1;draw();}
 }
 /* jeda biar komputer kelihatan mikir; lebih cepat kalau jamnya mepet */
 function think(){
@@ -507,7 +511,11 @@ function tap(i){
  let t=i;
  if(p&&up(p)==='K'&&q&&up(q)==='R'&&col(q)===me&&(sel&7)===4&&(i>>3)===(sel>>3))t=sel+(i>sel?2:-2);
  if(waiting()){
-  if(p&&reach(b,sel).includes(t)){pres.push({f:sel,t});sel=-1;return refresh();}
+  if(p&&reach(b,sel).includes(t)){
+   // diantre pas bidak lawan masih geser: pindahin gambarnya sekarang juga, jangan nunggu gambar ulang
+   const g_=busy&&el(sel).querySelector('img'),lama=el(t).querySelector('img');
+   if(g_&&lama?.style.zIndex!=='2'){lama?.remove();g_.style.transform='';el(t).append(g_);}
+   pres.push({f:sel,t});sel=-1;return refresh();}
   if(q&&col(q)===me){sel=i;return refresh();}
   return cancel();}
  if(p){const ms=legal(cur).filter(m=>m.f===sel&&m.t===t);

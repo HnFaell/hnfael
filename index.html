@@ -349,7 +349,7 @@ function ke(nama, dariRiwayat){
   if (id !== "main-game") { $("#main-game").replaceChildren(); diamIntro(); }
   $("#keluarMain").classList.toggle("hidden", id !== "main-game");
   $("#keluarMain").classList.toggle("di-catur", nama === "Main");
-  if (id === "main-game") $("#keluarMain").onclick = () => history.back();
+  if (id === "main-game") $("#keluarMain").onclick = () => { const w = $("#main-game iframe")?.contentWindow; nama === "Main" ? w?.postMessage("ke-menu", "*") : history.back(); };
   const diPorto = id === "porto";
   document.body.classList.toggle("penuh", diPorto);
   $("#keluarPorto").classList.toggle("hidden", !diPorto);
@@ -416,7 +416,7 @@ $("#kopi").onclick = e => { if (e.target === $("#kopi")) $("#kopi").close(); };
 document.querySelectorAll("[data-jasa]").forEach(b => b.onclick = () => { ke("Jasa"); history.replaceState({h:"Jasa", d:1}, ""); detailJasa(true); });
 document.querySelectorAll("[data-ke]").forEach(b => b.onclick = () => ke(b.dataset.ke));
 document.querySelectorAll("[data-main]").forEach(b => b.onclick = () => {
-  ke("Main"); const f = document.createElement("iframe"); f.src = `game/${b.dataset.main}/index.html`; f.title = "Game"; f.allow = "autoplay"; $("#main-game").replaceChildren(f);
+  ke("Main"); const f = document.createElement("iframe"); f.src = `game/${b.dataset.main}/index.html?v=13`; f.title = "Game"; f.allow = "autoplay"; $("#main-game").replaceChildren(f);
   const ac = b.dataset.main === "catur" && localStorage.getItem("catur-suara") !== "0" ? new AudioContext() : null;
   f.onload = () => { f.contentWindow.focus(); if (ac) suaraIntro(ac); };
 });
@@ -434,7 +434,12 @@ function suaraIntro(ac){
   nada(1319, 1.78, .35, .2); nada(1976, 1.87, .6, .2);   // !! brilliant
   nada(523, 2.3, .8, .12); nada(659, 2.36, .8, .1); nada(784, 2.42, .9, .1);   // judul
 }
-addEventListener("message", e => { if (e.data === "intro-selesai") setTimeout(diamIntro, 700); });
+addEventListener("message", e => {
+  if (e.data === "intro-selesai") setTimeout(diamIntro, 700);
+  if (e.data === "menu-buka") $("#keluarMain").classList.add("hidden");   // menu catur udah punya tombol Keluar sendiri
+  if (e.data === "menu-tutup") $("#keluarMain").classList.remove("hidden");
+  if (e.data === "keluar-game") history.back();
+});
 // jam langit: ikut jam perangkat, atau diatur sendiri lewat tombol 🕒
 let jamAtur = localStorage.getItem("jam-langit");
 const jamDipakai = () => { if (jamAtur !== null && jamAtur !== "") return +jamAtur; const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
